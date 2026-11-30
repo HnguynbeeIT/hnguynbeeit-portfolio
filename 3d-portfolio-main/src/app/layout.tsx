@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Archivo_Black } from "next/font/google";
+import {
+  Be_Vietnam_Pro,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
-import ElasticCursor from "@/components/ui/ElasticCursor";
 import Particles from "@/components/Particles";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header/header";
@@ -14,8 +17,10 @@ import EasterEggs from "@/components/easter-eggs";
 import { config } from "@/data/config";
 import SocketContextProvider from "@/contexts/socketio";
 import RemoteCursors from "@/components/realtime/remote-cursors";
+import { LanguageProvider } from "@/contexts/language";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(config.site),
   title: config.title,
   description: config.description.long,
   keywords: config.keywords,
@@ -29,7 +34,7 @@ export const metadata: Metadata = {
         url: config.ogImg,
         width: 800,
         height: 600,
-        alt: "Portfolio preview",
+        alt: `${config.author} (${config.stageName}) — HNG Portfolio preview`,
       },
     ],
     type: "website",
@@ -46,9 +51,25 @@ export const metadata: Metadata = {
   },
 };
 
-const archivoBlack = Archivo_Black({
-  subsets: ["latin"],
-  weight: "400",
+const beVietnamPro = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["600", "700", "800", "900"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin", "vietnamese"],
+  weight: ["500", "600", "700"],
+  variable: "--font-mono",
+  display: "swap",
 });
 
 export default function RootLayout({
@@ -57,38 +78,48 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={[archivoBlack.className].join(" ")}>
+    <html
+      lang="vi"
+      className={[
+        plusJakartaSans.variable,
+        beVietnamPro.variable,
+        jetbrainsMono.variable,
+        "font-sans",
+      ].join(" ")}
+    >
       <head>
-        <Script
-          defer
-          src={process.env.UMAMI_DOMAIN}
-          data-website-id={process.env.UMAMI_SITE_ID}
-        ></Script>
-        {/* <Analytics /> */}
+        {process.env.UMAMI_DOMAIN && process.env.UMAMI_SITE_ID && (
+          <Script
+            defer
+            src={process.env.UMAMI_DOMAIN}
+            data-website-id={process.env.UMAMI_SITE_ID}
+          ></Script>
+        )}
       </head>
-      <body>
+      <body className="font-sans antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           disableTransitionOnChange
         >
-          <Particles
-            className="fixed inset-0 -z-10 animate-fade-in"
-            quantity={100}
-          />
-          <Preloader>
-            <SocketContextProvider>
-              <RemoteCursors />
-              <TooltipProvider>
-                <Header />
-                {children}
-                <Footer />
-              </TooltipProvider>
-            </SocketContextProvider>
-            <Toaster />
-            <EasterEggs />
-            <ElasticCursor />
-          </Preloader>
+          <LanguageProvider>
+            <Particles
+              className="fixed inset-0 -z-10 animate-fade-in pointer-events-none"
+              quantity={100}
+            />
+            <Preloader>
+              <SocketContextProvider>
+                <RemoteCursors />
+                <TooltipProvider>
+                  <Header />
+                  {children}
+                  <Footer />
+                </TooltipProvider>
+              </SocketContextProvider>
+              <Toaster />
+              <EasterEggs />
+            </Preloader>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#0B1226"/>
+      <stop offset="100%" stop-color="#14091D"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.25" cy="0.25" r="0.6">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.82" cy="0.72" r="0.55">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect width="1200" height="800" fill="url(#glow1)"/>
+  <rect width="1200" height="800" fill="url(#glow2)"/>
+  <rect x="80" y="72" width="1040" height="500" rx="28" fill="#090D1A" fill-opacity="0.78" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="122" cy="112" r="7" fill="#F43F5E"/>
+  <circle cx="148" cy="112" r="7" fill="#F59E0B"/>
+  <circle cx="174" cy="112" r="7" fill="#10B981"/>
+  <rect x="240" y="98" width="520" height="28" rx="14" fill="#1E293B"/>
+  <text x="500" y="117" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">hng-hypernextgenerationgroup.vercel.app</text>
+  <rect x="130" y="168" width="220" height="34" rx="17" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="240" y="190" text-anchor="middle" fill="#7DD3FC" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="2">OFFICIAL PORTAL</text>
+  <text x="130" y="275" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="62" font-weight="800" letter-spacing="-1">HYPER NEXT</text>
+  <text x="130" y="344" fill="#38BDF8" font-family="system-ui, -apple-system, sans-serif" font-size="62" font-weight="800" letter-spacing="-1">GENERATION</text>
+  <text x="130" y="395" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="22">Parent Ecosystem • Technology (HNT) • Media &amp; Creative (HNM)</text>
+  <rect x="770" y="176" width="290" height="145" rx="20" fill="#111827" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <text x="798" y="218" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="15" font-weight="700">HNT // TECH</text>
+  <text x="798" y="252" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="20" font-weight="700">HnBee Technologies</text>
+  <text x="798" y="286" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">Web Apps • Tools • Ecosystem Hub</text>
+  <rect x="770" y="346" width="290" height="145" rx="20" fill="#111827" stroke="#F43F5E" stroke-opacity="0.35"/>
+  <text x="798" y="388" fill="#FB7185" font-family="ui-monospace, monospace" font-size="15" font-weight="700">HNM // MEDIA</text>
+  <text x="798" y="422" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Studio &amp; Recordings</text>
+  <text x="798" y="456" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">HnBeeStudio • HnBeeRecordings</text>
+  <rect x="130" y="446" width="160" height="44" rx="12" fill="#F8FAFC"/>
+  <text x="210" y="474" text-anchor="middle" fill="#090D1A" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Explore HNG</text>
+</svg>

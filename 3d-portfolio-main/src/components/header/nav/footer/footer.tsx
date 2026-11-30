@@ -1,6 +1,7 @@
-import styles from './style.module.scss';
-import { translate } from '../../anim';
-import { motion } from 'framer-motion';
+import styles from "./style.module.scss";
+import { translate } from "../../anim";
+import { motion } from "framer-motion";
+import { config } from "@/data/config";
 
 export default function Footer() {
   return (
@@ -13,8 +14,7 @@ export default function Footer() {
           animate="enter"
           exit="exit"
         >
-          {/* space */}
-          <span>Inspired by:</span> Studio Lumio
+          <span>Ecosystem:</span> Hyper Next Generation (HNG)
         </motion.li>
       </ul>
       <ul>
@@ -25,7 +25,7 @@ export default function Footer() {
           animate="enter"
           exit="exit"
         >
-          <span>Typography:</span> Inter
+          <span>Tech Division:</span> HNT — HnBee Technologies
         </motion.li>
       </ul>
       <ul>
@@ -36,7 +36,7 @@ export default function Footer() {
           animate="enter"
           exit="exit"
         >
-          <span>Images:</span> Unsplash
+          <span>Media:</span> HNM (HnBeeStudio &amp; HnBeeRecordings)
         </motion.li>
       </ul>
       <ul>
@@ -47,7 +47,13 @@ export default function Footer() {
           animate="enter"
           exit="exit"
         >
-          Blog
+          <a
+            href={config.social.hngPortal}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            HNG Portal
+          </a>
         </motion.li>
         <motion.li
           custom={[0.3, 0]}
@@ -56,7 +62,13 @@ export default function Footer() {
           animate="enter"
           exit="exit"
         >
-          Newsletter
+          <a
+            href={config.social.hntHub}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            HNT Hub
+          </a>
         </motion.li>
       </ul>
     </div>

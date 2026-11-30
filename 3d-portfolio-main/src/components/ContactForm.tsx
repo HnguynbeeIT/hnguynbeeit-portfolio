@@ -1,5 +1,5 @@
 "use client";
-import { Check, ChevronRight, Loader2 } from "lucide-react";
+import { ChevronRight, Loader2 } from "lucide-react";
 import React from "react";
 import { Label } from "./ui/label";
 import { Input } from "./ui/ace-input";
@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
 import { useRouter } from "next/navigation";
+import { useLanguage } from "@/contexts/language";
 
 const ContactForm = () => {
   const [fullName, setFullName] = React.useState("");
@@ -17,6 +18,7 @@ const ContactForm = () => {
 
   const { toast } = useToast();
   const router = useRouter();
+  const { lang } = useLanguage();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,8 +38,11 @@ const ContactForm = () => {
       const data = await res.json();
       if (data.error) throw new Error(data.error);
       toast({
-        title: "Thank you!",
-        description: "I'll get back to you as soon as possible.",
+        title: lang === "vi" ? "Cảm ơn bạn đã liên hệ!" : "Thank you!",
+        description:
+          lang === "vi"
+            ? "Tôi sẽ phản hồi tin nhắn của bạn trong thời gian sớm nhất."
+            : "I'll get back to you as soon as possible.",
         variant: "default",
         className: cn("top-0 mx-auto flex fixed md:top-4 md:right-4"),
       });
@@ -51,8 +56,11 @@ const ContactForm = () => {
       }, 1000);
     } catch (err) {
       toast({
-        title: "Error",
-        description: "Something went wrong! Please check the fields.",
+        title: lang === "vi" ? "Có lỗi xảy ra" : "Error",
+        description:
+          lang === "vi"
+            ? "Không thể gửi tin nhắn. Vui lòng kiểm tra lại thông tin đã nhập."
+            : "Something went wrong! Please check the fields.",
         className: cn(
           "top-0 w-full flex justify-center fixed md:max-w-7xl md:top-4 md:right-4"
         ),
@@ -61,14 +69,17 @@ const ContactForm = () => {
     }
     setLoading(false);
   };
+
   return (
     <form className="min-w-7xl mx-auto sm:mt-4" onSubmit={handleSubmit}>
       <div className="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mb-4">
         <LabelInputContainer>
-          <Label htmlFor="fullname">Full name</Label>
+          <Label htmlFor="fullname" className="font-bold">
+            {lang === "vi" ? "Họ và tên" : "Full name"}
+          </Label>
           <Input
             id="fullname"
-            placeholder="Your Name"
+            placeholder={lang === "vi" ? "Nhập họ tên của bạn" : "Your Name"}
             type="text"
             required
             value={fullName}
@@ -76,7 +87,9 @@ const ContactForm = () => {
           />
         </LabelInputContainer>
         <LabelInputContainer className="mb-4">
-          <Label htmlFor="email">Email Address</Label>
+          <Label htmlFor="email" className="font-bold">
+            {lang === "vi" ? "Địa chỉ Email" : "Email Address"}
+          </Label>
           <Input
             id="email"
             placeholder="you@example.com"
@@ -88,31 +101,40 @@ const ContactForm = () => {
         </LabelInputContainer>
       </div>
       <div className="grid w-full gap-1.5 mb-4">
-        <Label htmlFor="content">Your Message</Label>
+        <Label htmlFor="content" className="font-bold">
+          {lang === "vi" ? "Nội dung tin nhắn" : "Your Message"}
+        </Label>
         <Textarea
-          placeholder="Tell me about about your project,"
+          placeholder={
+            lang === "vi"
+              ? "Chia sẻ về dự án, cơ hội hợp tác hoặc yêu cầu studio/media..."
+              : "Tell me about your project, collaboration, or studio inquiry..."
+          }
           id="content"
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
         />
-        <p className="text-sm text-muted-foreground">
-          I&apos;ll never share your data with anyone else. Pinky promise!
+        <p className="text-xs font-sans text-muted-foreground">
+          {lang === "vi"
+            ? "Thông tin liên hệ của bạn được bảo mật tuyệt đối."
+            : "Your contact details will never be shared with anyone else."}
         </p>
       </div>
       <Button
         disabled={loading}
-        className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
+        className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-display font-bold shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
         type="submit"
       >
         {loading ? (
           <div className="flex items-center justify-center">
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            <p>Please wait</p>
+            <p>{lang === "vi" ? "Đang gửi..." : "Please wait"}</p>
           </div>
         ) : (
           <div className="flex items-center justify-center">
-            Send Message <ChevronRight className="w-4 h-4 ml-4" />
+            {lang === "vi" ? "Gửi tin nhắn" : "Send Message"}{" "}
+            <ChevronRight className="w-4 h-4 ml-2" />
           </div>
         )}
         <BottomGradient />

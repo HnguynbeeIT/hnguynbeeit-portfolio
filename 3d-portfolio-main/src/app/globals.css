@@ -68,7 +68,42 @@ body {
   * {
     @apply border-border;
   }
+  html,
   body {
-    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1, "liga" 1;
   }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    line-height: 1.12;
+  }
+  strong,
+  b {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    font-weight: 800;
+  }
+  .dark strong,
+  .dark b {
+    color: #ffffff;
+  }
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+    letter-spacing: 0.04em;
+  }
+}
+
+.font-mono {
+  letter-spacing: 0.04em;
 }

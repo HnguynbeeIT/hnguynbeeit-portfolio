@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05070E"/>
+      <stop offset="100%" stop-color="#0E172A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.3" r="0.58">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+  <rect x="90" y="76" width="1020" height="492" rx="24" fill="#0B1120" stroke="#334155" stroke-width="1.5"/>
+  <rect x="90" y="76" width="1020" height="52" rx="24" fill="#111827"/>
+  <circle cx="132" cy="102" r="7" fill="#F43F5E"/>
+  <circle cx="158" cy="102" r="7" fill="#F59E0B"/>
+  <circle cx="184" cy="102" r="7" fill="#10B981"/>
+  <text x="234" y="108" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="15">codelyrics.tsx — HNT</text>
+  <text x="142" y="198" fill="#475569" font-family="ui-monospace, monospace" font-size="24">01</text>
+  <text x="200" y="198" fill="#C084FC" font-family="ui-monospace, monospace" font-size="24">const</text>
+  <text x="288" y="198" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="24">track</text>
+  <text x="372" y="198" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="24">= play(</text>
+  <text x="488" y="198" fill="#34D399" font-family="ui-monospace, monospace" font-size="24">&quot;Guyn — HnBeeRecordings&quot;</text>
+  <text x="868" y="198" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="24">);</text>
+  <text x="142" y="256" fill="#475569" font-family="ui-monospace, monospace" font-size="24">02</text>
+  <text x="200" y="256" fill="#64748B" font-family="ui-monospace, monospace" font-size="24">// Developer-style synchronized lyrics experience</text>
+  <rect x="130" y="294" width="940" height="72" rx="14" fill="#6366F1" fill-opacity="0.16" stroke="#818CF8" stroke-opacity="0.45"/>
+  <text x="156" y="339" fill="#818CF8" font-family="ui-monospace, monospace" font-size="26" font-weight="700">03</text>
+  <text x="212" y="339" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="28" font-weight="700">&gt; CodeLyrics.render({ mode: &quot;syntax-glow&quot; })</text>
+  <text x="142" y="424" fill="#475569" font-family="ui-monospace, monospace" font-size="24">04</text>
+  <text x="200" y="424" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="24">return &lt;Stage theme=&quot;midnight&quot; bpm={128} /&gt;;</text>
+  <text x="142" y="510" fill="#818CF8" font-family="system-ui, sans-serif" font-size="40" font-weight="800">CodeLyrics</text>
+  <text x="1064" y="508" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="16">codelyrics.vercel.app</text>
+</svg>

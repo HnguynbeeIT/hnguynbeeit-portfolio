@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#140710"/>
+      <stop offset="50%" stop-color="#1F0A1B"/>
+      <stop offset="100%" stop-color="#0B0B1A"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.3" cy="0.32" r="0.55">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.78" cy="0.62" r="0.5">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#glow1)"/>
+  <rect width="1200" height="800" fill="url(#glow2)"/>
+  <rect x="88" y="76" width="1024" height="492" rx="28" fill="#120914" fill-opacity="0.86" stroke="#881337" stroke-width="1.5"/>
+  <text x="138" y="150" fill="#FB7185" font-family="ui-monospace, monospace" font-size="16" font-weight="700" letter-spacing="3">FULL-STACK COUPLE CONNECTION APP</text>
+  <text x="138" y="220" fill="#FFF1F2" font-family="system-ui, sans-serif" font-size="60" font-weight="800">LoveWeb</text>
+  <text x="138" y="266" fill="#FDA4AF" font-family="system-ui, sans-serif" font-size="22">Pairing Codes • Real-Time Chat • Private Memory Vault</text>
+  <rect x="138" y="314" width="290" height="156" rx="20" fill="#1F0F21" stroke="#F43F5E" stroke-opacity="0.45"/>
+  <text x="166" y="356" fill="#FB7185" font-family="ui-monospace, monospace" font-size="14" font-weight="700">PAIRING CODE</text>
+  <text x="166" y="408" fill="#FFF1F2" font-family="ui-monospace, monospace" font-size="36" font-weight="800" letter-spacing="4">HNG-26</text>
+  <text x="166" y="444" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Instant private couple space</text>
+  <rect x="456" y="314" width="290" height="156" rx="20" fill="#1F0F21" stroke="#EC4899" stroke-opacity="0.45"/>
+  <text x="484" y="356" fill="#F472B6" font-family="ui-monospace, monospace" font-size="14" font-weight="700">REAL-TIME CHAT</text>
+  <rect x="484" y="376" width="210" height="32" rx="12" fill="#881337" fill-opacity="0.6"/>
+  <rect x="524" y="420" width="194" height="32" rx="12" fill="#F43F5E" fill-opacity="0.75"/>
+  <rect x="774" y="314" width="290" height="156" rx="20" fill="#1F0F21" stroke="#A855F7" stroke-opacity="0.45"/>
+  <text x="802" y="356" fill="#C084FC" font-family="ui-monospace, monospace" font-size="14" font-weight="700">STACK</text>
+  <text x="802" y="404" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Next.js + Supabase</text>
+  <text x="802" y="440" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">Realtime DB &amp; Storage</text>
+  <text x="1064" y="528" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="16">github.com/HnguynbeeIT/loveweb</text>
+</svg>

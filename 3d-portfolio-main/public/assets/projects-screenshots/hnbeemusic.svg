@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09070F"/>
+      <stop offset="50%" stop-color="#170B21"/>
+      <stop offset="100%" stop-color="#07121E"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.28" cy="0.35" r="0.55">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.78" cy="0.32" r="0.5">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#glow1)"/>
+  <rect width="1200" height="800" fill="url(#glow2)"/>
+  <rect x="90" y="76" width="1020" height="492" rx="28" fill="#0B0B14" fill-opacity="0.86" stroke="#27273F" stroke-width="1.5"/>
+  <rect x="132" y="128" width="236" height="236" rx="24" fill="#18182B" stroke="#10B981" stroke-opacity="0.5"/>
+  <circle cx="250" cy="246" r="66" stroke="#10B981" stroke-width="5"/>
+  <polygon points="234,214 234,278 286,246" fill="#F8FAFC"/>
+  <text x="416" y="168" fill="#34D399" font-family="ui-monospace, monospace" font-size="16" font-weight="700" letter-spacing="3">AD-FREE MULTI-SOURCE STREAMING</text>
+  <text x="416" y="236" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="60" font-weight="800">HnBeeMusic</text>
+  <text x="416" y="282" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="21">Web Application &amp; Windows Electron Desktop Client</text>
+  <rect x="416" y="316" width="126" height="36" rx="18" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-opacity="0.55"/>
+  <text x="479" y="339" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Spotify</text>
+  <rect x="556" y="316" width="126" height="36" rx="18" fill="#EF4444" fill-opacity="0.18" stroke="#EF4444" stroke-opacity="0.55"/>
+  <text x="619" y="339" text-anchor="middle" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="14" font-weight="700">YouTube</text>
+  <rect x="696" y="316" width="144" height="36" rx="18" fill="#F97316" fill-opacity="0.18" stroke="#F97316" stroke-opacity="0.55"/>
+  <text x="768" y="339" text-anchor="middle" fill="#FDBA74" font-family="system-ui, sans-serif" font-size="14" font-weight="700">SoundCloud</text>
+  <rect x="854" y="316" width="132" height="36" rx="18" fill="#A855F7" fill-opacity="0.18" stroke="#A855F7" stroke-opacity="0.55"/>
+  <text x="920" y="339" text-anchor="middle" fill="#D8B4FE" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Zing MP3</text>
+  <rect x="132" y="424" width="936" height="8" rx="4" fill="#1E293B"/>
+  <rect x="132" y="424" width="580" height="8" rx="4" fill="#10B981"/>
+  <g fill="#34D399" fill-opacity="0.75">
+    <rect x="150" y="466" width="14" height="44" rx="7"/>
+    <rect x="180" y="454" width="14" height="56" rx="7"/>
+    <rect x="210" y="474" width="14" height="36" rx="7"/>
+    <rect x="240" y="448" width="14" height="62" rx="7"/>
+    <rect x="270" y="462" width="14" height="48" rx="7"/>
+    <rect x="300" y="476" width="14" height="34" rx="7"/>
+    <rect x="330" y="452" width="14" height="58" rx="7"/>
+    <rect x="360" y="468" width="14" height="42" rx="7"/>
+  </g>
+  <text x="1068" y="494" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="16">hnbeemusic.vercel.app</text>
+</svg>

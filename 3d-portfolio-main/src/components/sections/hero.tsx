@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
 import { Button } from "../ui/button";
-import { File, Github, Linkedin } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -11,120 +11,179 @@ import {
 import { usePreloader } from "../preloader";
 import { BlurIn, BoxReveal } from "../reveal-animations";
 import ScrollDownIcon from "../scroll-down-icon";
-import { SiGithub, SiLinkedin } from "react-icons/si";
+import { SiGithub, SiInstagram, SiLinkedin } from "react-icons/si";
 import { config } from "@/data/config";
+import { useLanguage } from "@/contexts/language";
 
 const HeroSection = () => {
   const { isLoading } = usePreloader();
+  const { lang } = useLanguage();
 
   return (
-    <section id="hero" className={cn("relative w-full h-screen")}>
+    <section
+      id="hero"
+      className={cn("relative z-10 w-full min-h-screen pointer-events-none")}
+    >
       <div className="grid md:grid-cols-2">
         <div
           className={cn(
-            "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
+            "min-h-[calc(100dvh-3rem)] md:min-h-[calc(100dvh-4rem)] z-10 pointer-events-auto",
             "col-span-1",
             "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "pt-28 sm:pt-0 sm:pb-32 md:p-24 lg:p-40 xl:p-48"
+            "px-6 pt-28 pb-20 sm:pb-24 md:px-14 lg:px-20 xl:px-28"
           )}
         >
           {!isLoading && (
             <>
-              <div className="">
-                <BlurIn delay={0.7}>
+              <div className="max-w-xl text-center md:text-left">
+                <BlurIn delay={0.5}>
                   <p
                     className={cn(
-                      "md:self-start mt-4 font-thin text-md text-slate-500 dark:text-zinc-400 ml-3",
-                      "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
+                      "md:self-start mt-2 font-display font-bold text-base text-slate-500 dark:text-zinc-400",
+                      "cursor-default sm:text-lg whitespace-nowrap"
                     )}
                   >
-                    Hi, I am
-                    <br className="md:hidden" />
+                    {lang === "vi" ? "Xin chào, tôi là" : "Hi, I am"}
                   </p>
                 </BlurIn>
-                <BlurIn delay={1}>
+                <BlurIn delay={0.8}>
                   <Tooltip delayDuration={300}>
                     <TooltipTrigger asChild>
                       <h1
                         className={cn(
-                          "font-thin text-5xl text-transparent text-slate-800 ml-1 text-left",
-                          "cursor-default text-edge-outline font-display sm:text-5xl md:text-5xl "
+                          "mt-1 font-display font-black tracking-[-0.035em] text-4xl sm:text-5xl lg:text-[3.5rem] text-slate-900 dark:text-white text-center md:text-left",
+                          "cursor-default leading-[1.08]"
                         )}
                       >
-                        {config.author.split(" ")[0]} {config.author.split(" ")[1]}
-                        <br className="md:block hiidden" />
-                        {config.author.split(" ")[2]} {config.author.split(" ")[3]}
-                        {/* PLEASE hello??
-
-                        <br className="md:block hiidden" />
-                        UNMUTE ME 😢😢 */}
+                        <span className="block sm:whitespace-nowrap">
+                          Nguyễn Ngọc
+                        </span>
+                        <span className="block sm:whitespace-nowrap">
+                          Hà Nguyên
+                        </span>
                       </h1>
                     </TooltipTrigger>
                     <TooltipContent
                       side="top"
                       className="dark:bg-white dark:text-black"
                     >
-                      theres something waiting for you in devtools
+                      {lang === "vi"
+                        ? "Có điều bất ngờ đang chờ bạn trong DevTools"
+                        : "There's something waiting for you in devtools"}
                     </TooltipContent>
                   </Tooltip>
                 </BlurIn>
-                {/* <div className="md:block hidden bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0 w-screen h-px animate-fade-right animate-glow" /> */}
-                <BlurIn delay={1.2}>
+                <BlurIn delay={1.0}>
+                  <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/95 backdrop-blur-md px-3.5 py-1 font-mono text-xs font-semibold tracking-[0.04em] text-zinc-700 dark:text-zinc-300">
+                    <span className="font-bold text-zinc-900 dark:text-white">
+                      {config.stageName}
+                    </span>
+                    <span className="text-zinc-500">•</span>
+                    <span>{config.handle}</span>
+                  </div>
+                </BlurIn>
+                <BlurIn delay={1.15}>
                   <p
                     className={cn(
-                      "md:self-start md:mt-4 font-thin text-md text-slate-500 dark:text-zinc-400 ml-3",
-                      "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
+                      "md:self-start mt-4 font-display font-extrabold tracking-[-0.02em] leading-snug text-base sm:text-lg text-slate-900 dark:text-white",
+                      "cursor-default"
                     )}
                   >
-                    A Full Stack Web Developer
+                    {lang === "vi"
+                      ? "Nhà sáng lập & Lãnh đạo — Hyper Next Generation (HNG)"
+                      : "Founder & Leader — Hyper Next Generation (HNG)"}
+                  </p>
+                  <p className="mt-2 font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed max-w-lg">
+                    {lang === "vi" ? (
+                      <>
+                        <strong>Lập trình viên Phần mềm &amp; Web</strong> · Kỹ
+                        sư Điện tử - Viễn thông (
+                        <strong>Học viện Hàng không Việt Nam</strong>) · Nhà
+                        sản xuất âm nhạc, Rapper, Ca sĩ &amp; Nhạc sĩ Hip-hop/Rap
+                        độc lập · Giám đốc Sáng tạo &amp; Nhiếp ảnh gia
+                      </>
+                    ) : (
+                      <>
+                        <strong>Software &amp; Web Developer</strong> ·
+                        Electronics &amp; Telecommunications Engineer (
+                        <strong>Vietnam Aviation Academy</strong>) ·
+                        Independent Hip-hop/Rap Producer, Rapper, Singer &amp;
+                        Composer · Creative Director &amp; Photographer
+                      </>
+                    )}
                   </p>
                 </BlurIn>
               </div>
-              <div className="mt-8 md:ml-2 flex flex-col gap-3">
+              <div className="mt-7 flex flex-col gap-3 w-full max-w-xs sm:max-w-sm">
                 <Link
-                  href={
-                    "https://drive.google.com/file/d/1eEHrvQjMiZyonBcBT6SWdOh6o_XgMl6e/view?usp=sharing"
-                  }
+                  href={config.social.hngPortal}
                   target="_blank"
-                  className="flex-1"
+                  rel="noopener noreferrer"
+                  className="w-full"
                 >
-                  <BoxReveal delay={2} width="100%" >
-                    <Button className="flex items-center gap-2 w-full">
-                      <File size={24} />
-                      <p>Resume</p>
+                  <BoxReveal delay={1.5} width="100%">
+                    <Button className="flex items-center justify-center gap-2 w-full font-display font-bold">
+                      <Globe size={18} />
+                      <span>
+                        {lang === "vi"
+                          ? "Cổng Hệ sinh thái HNG"
+                          : "HNG Ecosystem Portal"}
+                      </span>
+                      <ArrowUpRight size={16} />
                     </Button>
                   </BoxReveal>
                 </Link>
-                <div className="md:self-start flex gap-3">
+                <div className="flex items-center justify-center md:justify-start gap-2.5">
                   <Tooltip delayDuration={300}>
                     <TooltipTrigger asChild>
-                      <Link href={"#contact"}>
+                      <Link
+                        href={"#contact"}
+                        className="flex-1 sm:flex-initial"
+                      >
                         <Button
                           variant={"outline"}
-                          className="block w-full overflow-hidden"
+                          className="w-full px-5 font-display font-bold"
                         >
-                          Hire Me
+                          {lang === "vi" ? "Liên hệ" : "Contact Me"}
                         </Button>
                       </Link>
                     </TooltipTrigger>
                     <TooltipContent side="bottom">
-                      <p>pls 🥹 🙏</p>
+                      <p>
+                        {lang === "vi"
+                          ? "Cùng xây dựng & sáng tạo ngay"
+                          : "Let's build or create together"}
+                      </p>
                     </TooltipContent>
                   </Tooltip>
                   <Link
                     href={config.social.github}
                     target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
                   >
-                    <Button variant={"outline"}>
-                      <SiGithub size={24} />
+                    <Button variant={"outline"} size="icon">
+                      <SiGithub size={19} />
                     </Button>
                   </Link>
                   <Link
                     href={config.social.linkedin}
                     target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
                   >
-                    <Button variant={"outline"}>
-                      <SiLinkedin size={24} />
+                    <Button variant={"outline"} size="icon">
+                      <SiLinkedin size={19} />
+                    </Button>
+                  </Link>
+                  <Link
+                    href={config.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                  >
+                    <Button variant={"outline"} size="icon">
+                      <SiInstagram size={19} />
                     </Button>
                   </Link>
                 </div>
@@ -132,9 +191,9 @@ const HeroSection = () => {
             </>
           )}
         </div>
-        <div className="grid col-span-1"></div>
+        <div className="hidden md:block col-span-1 pointer-events-none" />
       </div>
-      <div className="absolute bottom-10 left-[50%] translate-x-[-50%]">
+      <div className="pointer-events-auto absolute bottom-8 left-[50%] translate-x-[-50%]">
         <ScrollDownIcon />
       </div>
     </section>

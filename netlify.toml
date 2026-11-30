@@ -1,0 +1,7 @@
+[build]
+  base = "3d-portfolio-main"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"

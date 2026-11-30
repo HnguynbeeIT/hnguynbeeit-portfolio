@@ -8,7 +8,7 @@ const LINKS = [
   { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
   { name: "About", href: "/about" },
-  { name: "Blog", href: "/blog" },
+  { name: "Updates", href: "/blog" },
 ];
 
 const Header = () => {

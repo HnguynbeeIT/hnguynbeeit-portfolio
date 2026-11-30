@@ -6,6 +6,7 @@ import { Link as LinkType } from "@/types";
 import { cn } from "@/lib/utils";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/contexts/language";
 
 interface SelectedLink {
   isActive: boolean;
@@ -26,6 +27,7 @@ export default function Body({
   setIsActive,
 }: BodyProps) {
   const params = useParams();
+  const { lang } = useLanguage();
   const [currentHref, setCurrentHref] = useState("/");
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -34,8 +36,8 @@ export default function Body({
   }, [params]);
 
   const getChars = (word: string) => {
-    let chars: JSX.Element[] = [];
-    word.split("").forEach((char, i) => {
+    const chars: JSX.Element[] = [];
+    Array.from(word).forEach((char, i) => {
       chars.push(
         <motion.span
           className="pointer-events-none"
@@ -46,7 +48,7 @@ export default function Body({
           exit="exit"
           key={char + i}
         >
-          {char}
+          {char === " " ? "\u00A0" : char}
         </motion.span>
       );
     });
@@ -57,17 +59,19 @@ export default function Body({
     <div className={cn(styles.body, "flex flex-col items-end md:flex-row")}>
       {links.map((link, index) => {
         const { title, href, target } = link;
+        const label = title[lang];
 
         return (
           <Link
             key={`l_${index}`}
             href={href}
             target={target}
-            className="cursor-can-hover rounded-lg"
+            rel={target === "_blank" ? "noopener noreferrer" : undefined}
+            className="rounded-lg"
           >
             <motion.p
               className={cn(
-                "rounded-lg",
+                "rounded-lg font-display font-extrabold",
                 currentHref !== href ? "text-muted-foreground" : "underline"
               )}
               onClick={() => setIsActive(false)}
@@ -80,7 +84,7 @@ export default function Body({
                   : "closed"
               }
             >
-              {getChars(title)}
+              {getChars(label)}
             </motion.p>
           </Link>
         );
