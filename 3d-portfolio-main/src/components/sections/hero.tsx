@@ -11,7 +11,7 @@ import {
 import { usePreloader } from "../preloader";
 import { BlurIn, BoxReveal } from "../reveal-animations";
 import ScrollDownIcon from "../scroll-down-icon";
-import { SiGithub, SiInstagram, SiLinkedin } from "react-icons/si";
+import { SiFacebook, SiGithub, SiInstagram, SiLinkedin } from "react-icons/si";
 import { config } from "@/data/config";
 import { useLanguage } from "@/contexts/language";
 
@@ -114,7 +114,7 @@ const HeroSection = () => {
                   </p>
                 </BlurIn>
               </div>
-              <div className="mt-7 flex flex-col gap-3 w-full max-w-xs sm:max-w-sm">
+              <div className="mt-7 flex flex-col gap-3 w-full max-w-sm sm:max-w-md">
                 <Link
                   href={config.social.hngPortal}
                   target="_blank"
@@ -180,12 +180,42 @@ const HeroSection = () => {
                     href={config.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Instagram"
+                    aria-label={
+                      lang === "vi"
+                        ? "Instagram (@_hnguynbee.hng_)"
+                        : "Instagram (@_hnguynbee.hng_)"
+                    }
+                    title="Instagram (@_hnguynbee.hng_)"
                   >
                     <Button variant={"outline"} size="icon">
                       <SiInstagram size={19} />
                     </Button>
                   </Link>
+                  <Tooltip delayDuration={300}>
+                    <TooltipTrigger asChild>
+                      <Link
+                        href={config.social.facebook}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={
+                          lang === "vi"
+                            ? "Facebook chính thức (hnguynbee.hng2006)"
+                            : "Official Facebook (hnguynbee.hng2006)"
+                        }
+                      >
+                        <Button variant={"outline"} size="icon">
+                          <SiFacebook size={19} />
+                        </Button>
+                      </Link>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom">
+                      <p>
+                        {lang === "vi"
+                          ? "Facebook chính thức — hnguynbee.hng2006"
+                          : "Official Facebook — hnguynbee.hng2006"}
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
                 </div>
               </div>
             </>

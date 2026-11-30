@@ -61,7 +61,7 @@ const config = {
     github: "https://github.com/HnguynbeeIT",
     linkedin: "https://www.linkedin.com/in/hnguynbeeit",
     instagram: "https://www.instagram.com/_hnguynbee.hng_",
-    facebook: "https://www.facebook.com/hanguyenbee.2006/",
+    facebook: "https://www.facebook.com/hnguynbee.hng2006/",
     hngPortal: "https://hng-hypernextgenerationgroup.vercel.app/",
     hntHub: "https://hnt-ecosystem-hub.vercel.app/",
   },

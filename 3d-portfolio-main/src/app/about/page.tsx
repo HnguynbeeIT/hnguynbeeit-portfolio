@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   FaCamera,
   FaEnvelope,
+  FaFacebook,
   FaGit,
   FaGithub,
   FaInstagram,
@@ -90,6 +91,12 @@ function Page() {
       href: config.social.instagram,
       content: config.handle,
       icon: <FaInstagram size={20} />,
+    },
+    {
+      name: "Facebook",
+      href: config.social.facebook,
+      content: "/hnguynbee.hng2006",
+      icon: <FaFacebook size={20} />,
     },
     {
       name: "LinkedIn",
